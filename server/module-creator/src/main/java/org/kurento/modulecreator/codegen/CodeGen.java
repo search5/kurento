@@ -48,6 +48,9 @@ import org.kurento.modulecreator.codegen.function.PackageToFolder;
 import org.kurento.modulecreator.codegen.function.SphinxLinks;
 import org.kurento.modulecreator.codegen.function.TypeDependencies;
 import org.kurento.modulecreator.codegen.function.TypeHierarchy;
+import org.kurento.modulecreator.codegen.function.PythonObjectType;
+import org.kurento.modulecreator.codegen.function.ToSnakeCase;
+import org.kurento.modulecreator.codegen.function.HtmlToRst;
 import org.kurento.modulecreator.definition.ModuleDefinition;
 import org.kurento.modulecreator.definition.Type;
 import org.xml.sax.SAXException;
@@ -167,6 +170,9 @@ public class CodeGen {
     root.put("initializePropertiesValues", new InitializePropertiesValues());
     root.put("generateKurentoClientJsVersion", new GenerateKurentoClientJsVersion());
     root.put("typeHierarchy", new TypeHierarchy());
+    root.put("getPythonObjectType", new PythonObjectType());
+    root.put("toSnakeCase", new ToSnakeCase());
+    root.put("htmlToRst", new HtmlToRst(module));
 
     root.put("module", module);
     if (this.config != null) {

@@ -47,6 +47,9 @@ public class Code {
 
     putDefault(api, "js", "npmDescription", "");
 
+    putDefault(api, "python", "packageName", "kurento_" + module.getName());
+    putDefault(api, "python", "subfolder", "kurento_" + module.getName());
+
     if (implementation == null) {
       implementation = new HashMap<>();
     }

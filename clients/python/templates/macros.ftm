@@ -1,0 +1,16 @@
+<#-- ============================================================ -->
+<#-- Python template macros                                      -->
+<#-- Uses module-creator built-in functions:                      -->
+<#--   getPythonObjectType(type) - KMD type → Python type string -->
+<#--   toSnakeCase(name) - camelCase → snake_case                -->
+<#--   htmlToRst(text [, indent]) - HTML doc → RST plain text    -->
+<#-- ============================================================ -->
+
+<#function isPrimitive name>
+  <#return name == "String" || name == "int" || name == "int64" || name == "boolean" || name == "float" || name == "double">
+</#function>
+
+<#-- Resolve which sub-package a type belongs to -->
+<#function pyModulePath typeRef>
+  <#return config.packageName + "." + typeRef.module.name + "." + toSnakeCase(typeRef.name)>
+</#function>
